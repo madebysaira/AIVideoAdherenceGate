@@ -1,0 +1,84 @@
+{
+  "name": "AIVideoAdherenceGate — post-render gate",
+  "nodes": [
+    {
+      "parameters": {
+        "command": "python3 -m adherencegate.cli {{ $json.inputFile }} --json"
+      },
+      "name": "Run AdherenceGate",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "name": "Route on exit code",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "={{ $json.exitCode }}",
+            "typeValidation": "number",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.exitCode }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "position": [220, 0]
+    },
+    {
+      "name": "Warn (exit 1)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [440, -100]
+    },
+    {
+      "name": "Fail (exit 2)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [440, 100]
+    }
+  ],
+  "connections": {
+    "Run AdherenceGate": {
+      "main": [
+        [
+          {
+            "node": "Route on exit code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route on exit code": {
+      "main": [
+        [
+          {
+            "node": "Warn (exit 1)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail (exit 2)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
