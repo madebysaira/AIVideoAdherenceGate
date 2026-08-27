@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <text x="40" y="56" fill="#e5e7eb" font-size="30" font-weight="700">The AIVideo* Safety Net — now complete</text>
+  <text x="40" y="88" fill="#94a3b8" font-size="17">Stop paying for clips that look wrong. Three gates, one pipeline.</text>
+
+  <!-- pipeline arrow -->
+  <line x1="120" y1="255" x2="1080" y2="255" stroke="#334155" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+
+  <!-- Stage 1 -->
+  <g>
+    <rect x="40" y="170" width="280" height="170" rx="16" fill="#13203b" stroke="#334155"/>
+    <circle cx="180" cy="225" r="30" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="180" y="232" fill="#f59e0b" font-size="26" font-weight="700" text-anchor="middle">$</text>
+    <text x="180" y="285" fill="#e5e7eb" font-size="20" font-weight="700" text-anchor="middle">Credit Guard</text>
+    <text x="180" y="312" fill="#94a3b8" font-size="14" text-anchor="middle">PRE-GENERATION</text>
+    <text x="180" y="332" fill="#64748b" font-size="12" text-anchor="middle">lint prompt · estimate cost</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="460" y="170" width="280" height="170" rx="16" fill="#13203b" stroke="#334155"/>
+    <rect x="150" y="218" width="0" height="0"/>
+    <circle cx="600" cy="225" r="30" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <path d="M590 225 l7 7 l12 -14" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="285" fill="#e5e7eb" font-size="20" font-weight="700" text-anchor="middle">Quality Gate</text>
+    <text x="600" y="312" fill="#94a3b8" font-size="14" text-anchor="middle">POST-RENDER · TECHNICAL</text>
+    <text x="600" y="332" fill="#64748b" font-size="12" text-anchor="middle">ffprobe: codec, fps, audio</text>
+  </g>
+
+  <!-- Stage 3 (accent / new) -->
+  <g filter="url(#glow)">
+    <rect x="880" y="158" width="280" height="194" rx="16" fill="#0f2236" stroke="url(#accent)" stroke-width="2.5"/>
+    <circle cx="1020" cy="222" r="32" fill="#0b1f33" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M1006 222 l10 10 l18 -20" stroke="#22d3ee" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1020" y="285" fill="#e5e7eb" font-size="20" font-weight="700" text-anchor="middle">Adherence Gate</text>
+    <text x="1020" y="312" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">POST-RENDER · SEMANTIC</text>
+    <text x="1020" y="334" fill="#94a3b8" font-size="12" text-anchor="middle">motion · morph · lip-sync</text>
+  </g>
+
+  <!-- input / output labels -->
+  <text x="40" y="400" fill="#64748b" font-size="14">prompt →</text>
+  <text x="180" y="425" fill="#cbd5e1" font-size="15">Creative brief</text>
+  <text x="600" y="425" fill="#cbd5e1" font-size="15">Render engine (Kling · Veo · Runway · Seedance · Wan · local)</text>
+  <text x="1020" y="425" fill="#22d3ee" font-size="15" text-anchor="middle">Approved clip</text>
+
+  <!-- four checks row -->
+  <g font-size="13" fill="#cbd5e1">
+    <rect x="40" y="455" width="270" height="44" rx="10" fill="#13203b" stroke="#334155"/>
+    <text x="175" y="482" text-anchor="middle">Motion health (static / jitter)</text>
+    <rect x="330" y="455" width="270" height="44" rx="10" fill="#13203b" stroke="#334155"/>
+    <text x="465" y="482" text-anchor="middle">Morph-drift spike detection</text>
+    <rect x="620" y="455" width="270" height="44" rx="10" fill="#13203b" stroke="#334155"/>
+    <text x="755" y="482" text-anchor="middle">Lip-sync health (approx.)</text>
+    <rect x="910" y="455" width="250" height="44" rx="10" fill="#13203b" stroke="#334155"/>
+    <text x="1035" y="482" text-anchor="middle">Optional vision scoring</text>
+  </g>
+  <text x="40" y="515" fill="#64748b" font-size="12">AIVideoAdherenceGate — offline-first, no API key required for the core checks.</text>
+</svg>
